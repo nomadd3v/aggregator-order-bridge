@@ -62,3 +62,9 @@ npm test       # node --test
 Fixtures are synthetic. Vendor payload shapes are modeled on each vendor's public docs.
 Not affiliated with OrderOut, Ordatic or Flipdish. Set a real random webhook secret in
 any deployment and put the receiver behind TLS.
+
+## Development history
+
+This public copy starts with a fresh history. The product was built in a private repository; this card is generated from that repository's git log (all branches) and GitHub's language stats on 2026-12-14.
+
+![Development history](docs/development-history.svg)
