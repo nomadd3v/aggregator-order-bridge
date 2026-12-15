@@ -1,0 +1,58 @@
+{
+  "_assumptions": "Ordatic-native order shape. Modeled on ordatic.readme.io (Orders + push_order webhook). The live readme.io docs are JS-rendered and could not be fetched at authoring time, so this follows the documented Ordatic conventions: a top-level `order` object whose `id` is the reconciliation key; line items live in `products[]` with `name`, `price`, `units` (Ordatic uses `units` for quantity), and a per-line `total`; modifiers/extras live in `supplements[]` (Ordatic's term for add-on modifiers) with `name`, `price`, `units`. Customer + totals are nested under `order`. Channel/source identifies the marketplace. Prices are in major currency units (EUR/USD) as decimals. Item names match the sample POS adapter menu so they resolve.",
+  "channel": { "id": "ubereats", "name": "UberEats" },
+  "store": { "id": "rest-7781", "name": "Demo Kitchen" },
+  "order": {
+    "id": "ORD-AT-90af221b",
+    "created_at": "2026-06-13T18:35:00+00:00",
+    "type": "DELIVERY",
+    "notes": "Ring the bell",
+    "customer": {
+      "name": "Sample Customer",
+      "phone": "+15555550101"
+    },
+    "totals": {
+      "subtotal": 41.97,
+      "tax": 2.94,
+      "total": 44.91
+    },
+    "products": [
+      {
+        "id": "prod-1",
+        "reference": "sku-calamari",
+        "name": "Calamari",
+        "price": 14.99,
+        "units": 1,
+        "total": 14.99,
+        "notes": "Extra lemon",
+        "supplements": []
+      },
+      {
+        "id": "prod-2",
+        "reference": "sku-burger",
+        "name": "Bacon Cheeseburger",
+        "price": 17.99,
+        "units": 1,
+        "total": 23.98,
+        "supplements": [
+          {
+            "id": "sup-1",
+            "reference": "sku-fries",
+            "name": "French Fries",
+            "price": 5.99,
+            "units": 1
+          }
+        ]
+      },
+      {
+        "id": "prod-3",
+        "reference": "sku-beer",
+        "name": "Draft Beer",
+        "price": 6.99,
+        "units": 1,
+        "total": 6.99,
+        "supplements": []
+      }
+    ]
+  }
+}

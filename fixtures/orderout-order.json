@@ -1,0 +1,59 @@
+{
+  "event": "received",
+  "destination": { "restaurantId": "b6c5ead5-c8db", "restaurantName": "Demo Kitchen" },
+  "payload": {
+    "customer": { "customerName": "Jane Doe", "phoneNumber": "15555550100" },
+    "order": {
+      "orderType": "DELIVERY",
+      "subtotal": 54.96,
+      "tax": 4.67,
+      "deliveryCharge": 3.99,
+      "serviceFee": 1.99,
+      "gratuity": 5.0,
+      "discount": 0,
+      "total": 70.61,
+      "orderNotes": "Leave at door",
+      "items": [
+        {
+          "id": "item_1",
+          "external_id": "agg-burger-01",
+          "name": "Bacon Cheeseburger",
+          "price": 17.99,
+          "quantity": 1,
+          "total": 17.99,
+          "note": "Medium-well",
+          "modifiers": [
+            {
+              "id": "mod_1",
+              "external_id": "agg-fries",
+              "name": "French Fries",
+              "price": 5.99,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "item_2",
+          "external_id": "agg-pizza-02",
+          "name": "Margherita Pizza",
+          "price": 16.99,
+          "quantity": 1,
+          "total": 16.99
+        },
+        {
+          "id": "item_3",
+          "external_id": "agg-wings-03",
+          "name": "Buffalo Wings",
+          "price": 13.99,
+          "quantity": 1,
+          "total": 13.99
+        }
+      ]
+    }
+  },
+  "source": {
+    "orderNumber": "OO-3954956c677d",
+    "placedOn": "2026-06-13T18:30:00-0400",
+    "deliveryCompany": { "name": "UberEats" }
+  }
+}

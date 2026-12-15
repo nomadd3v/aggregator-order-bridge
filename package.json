@@ -1,0 +1,12 @@
+{
+  "name": "aggregator-order-bridge",
+  "version": "1.0.0",
+  "description": "Receives delivery-marketplace order webhooks, normalizes them, resolves items to POS menu ids and submits through a pluggable POS adapter.",
+  "scripts": {
+    "demo": "node src/demo.ts",
+    "test": "node --test"
+  },
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED"
+}

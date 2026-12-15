@@ -1,0 +1,52 @@
+{
+  "_assumptions": "Flipdish-native OrderCreated webhook v3 shape. Modeled on developers.flipdish.com (Webhooks v3 / order.created). The live portal is JS-rendered and could not be fetched at authoring time, so this follows Flipdish's documented PascalCase conventions: an envelope with `EventName` + `Body`, where `Body.Order` carries `OrderId` (numeric — the reconciliation key), `OrderItems[]` with `MenuItemName`, `Price`, `Quantity`, and modifiers nested under each item's `OrderItemOptions[]` (a.k.a. MenuItemOptionSetItems) with `Name`/`Price`. Customer under `Customer`, delivery under `DeliveryType`, totals as `Amount`/`SubTotal`/`Tax`. Flipdish `OrderId` is an integer, so the normalizer stringifies it. Item names match the sample POS adapter menu so they resolve.",
+  "EventName": "order.created",
+  "Body": {
+    "Order": {
+      "OrderId": 88123901,
+      "PlacedTime": "2026-06-13T18:40:00Z",
+      "DeliveryType": "Delivery",
+      "ChefNote": "No napkins please",
+      "PickupLocationName": "Demo Kitchen",
+      "RestaurantId": 55021,
+      "Customer": {
+        "Name": "Sample Customer",
+        "PhoneNumber": "+15555550102"
+      },
+      "SubTotal": 40.97,
+      "Tax": 2.87,
+      "Amount": 43.84,
+      "OrderItems": [
+        {
+          "MenuItemId": 7001,
+          "MenuItemName": "Margherita Pizza",
+          "Price": 16.99,
+          "Quantity": 1,
+          "ChefNote": "Well done",
+          "OrderItemOptions": []
+        },
+        {
+          "MenuItemId": 7002,
+          "MenuItemName": "Buffalo Wings",
+          "Price": 13.99,
+          "Quantity": 1,
+          "OrderItemOptions": []
+        },
+        {
+          "MenuItemId": 7003,
+          "MenuItemName": "Classic Burger",
+          "Price": 15.99,
+          "Quantity": 1,
+          "OrderItemOptions": [
+            {
+              "MenuItemOptionSetItemId": 9001,
+              "Name": "French Fries",
+              "Price": 5.99,
+              "Quantity": 1
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
